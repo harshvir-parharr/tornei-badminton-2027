@@ -180,9 +180,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
 </header>
 
 <section class="stats" aria-label="Riepilogo">
-  <div class="stat"><b>{{N_BOTH}}</b><span>tornei con D + E</span></div>
-  <div class="stat"><b>{{N_ALL}}</b><span>tornei con D o E</span></div>
-  <div class="stat"><b>1h40</b><span>il più vicino con D + E</span></div>
+  <div class="stat"><b data-count="both">{{N_BOTH}}</b><span>tornei con D + E</span></div>
+  <div class="stat"><b data-count="all">{{N_ALL}}</b><span>tornei con D o E</span></div>
+  <div class="stat"><b id="nearest">1h40</b><span>il più vicino con D + E</span></div>
 </section>
 
 <main class="wrap">
@@ -201,10 +201,10 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
   <div class="toolbar" id="toolbar">
     <div class="tb">
       <div class="pills" role="group" aria-label="Filtra per livello">
-        <button class="pill" data-filter="all" aria-pressed="true">Tutti <span class="n">{{N_ALL}}</span></button>
-        <button class="pill" data-filter="both" aria-pressed="false">D + E <span class="n">{{N_BOTH}}</span></button>
-        <button class="pill" data-filter="d" aria-pressed="false">Solo D <span class="n">{{N_D}}</span></button>
-        <button class="pill" data-filter="e" aria-pressed="false">Solo E <span class="n">{{N_E}}</span></button>
+        <button class="pill" data-filter="all" aria-pressed="true">Tutti <span class="n" data-count="all">{{N_ALL}}</span></button>
+        <button class="pill" data-filter="both" aria-pressed="false">D + E <span class="n" data-count="both">{{N_BOTH}}</span></button>
+        <button class="pill" data-filter="d" aria-pressed="false">Solo D <span class="n" data-count="d">{{N_D}}</span></button>
+        <button class="pill" data-filter="e" aria-pressed="false">Solo E <span class="n" data-count="e">{{N_E}}</span></button>
       </div>
       <div class="seg" role="group" aria-label="Ordina">
         <button data-sort="date" aria-pressed="true">📅 Per data</button>
@@ -227,6 +227,29 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
   var grid=document.getElementById('grid'), empty=document.getElementById('empty');
   var cards=[].slice.call(grid.querySelectorAll('.card'));
   var filter='all', sort='date';
+
+  /* --- Tornei passati: una scheda sparisce 2 giorni dopo la fine del torneo --- */
+  function day(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  var today=new Date(); today.setHours(0,0,0,0);
+  var q=/[?&]oggi=(\d{4}-\d{2}-\d{2})/.exec(location.search); if(q) today=day(q[1]);
+  cards=cards.filter(function(c){
+    var hideFrom=day(c.dataset.end); hideFrom.setDate(hideFrom.getDate()+2);
+    if(today>=hideFrom){c.parentNode.removeChild(c);return false;}
+    return true;
+  });
+  var counts={all:cards.length,both:0,d:0,e:0};
+  cards.forEach(function(c){counts[c.dataset.type]++;});
+  document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=counts[el.getAttribute('data-count')];});
+  var both=cards.filter(function(c){return c.dataset.type==='both';})
+    .sort(function(a,b){return (+a.dataset.km-+b.dataset.km)||(+a.dataset.order-+b.dataset.order);});
+  var nearestEl=document.getElementById('nearest');
+  if(both.length){
+    nearestEl.textContent=both[0].dataset.t.replace(/\s/g,'');
+    var badge=both[0].querySelector('.badge');
+    if(badge){badge.textContent='★ Più vicino';badge.classList.add('top');}
+  } else { nearestEl.textContent='—'; }
+  if(!cards.length){empty.textContent='Tutti i tornei 2027 sono già passati.';}
+
   function apply(){
     var shown=0;
     cards.forEach(function(c){var ok=filter==='all'||filter===c.getAttribute('data-type');c.hidden=!ok;if(ok)shown++;});
@@ -235,6 +258,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     }).forEach(function(c){grid.appendChild(c);});
     empty.style.display=shown?'none':'block';
   }
+  apply();
   function bind(attr,set){
     var bs=document.querySelectorAll('['+attr+']');
     bs.forEach(function(b){b.addEventListener('click',function(){

@@ -180,9 +180,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
 </header>
 
 <section class="stats" aria-label="Riepilogo">
-  <div class="stat"><b>9</b><span>tornei con D + E</span></div>
-  <div class="stat"><b>17</b><span>tornei con D o E</span></div>
-  <div class="stat"><b>1h40</b><span>il più vicino con D + E</span></div>
+  <div class="stat"><b data-count="both">9</b><span>tornei con D + E</span></div>
+  <div class="stat"><b data-count="all">17</b><span>tornei con D o E</span></div>
+  <div class="stat"><b id="nearest">1h40</b><span>il più vicino con D + E</span></div>
 </section>
 
 <main class="wrap">
@@ -201,10 +201,10 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
   <div class="toolbar" id="toolbar">
     <div class="tb">
       <div class="pills" role="group" aria-label="Filtra per livello">
-        <button class="pill" data-filter="all" aria-pressed="true">Tutti <span class="n">17</span></button>
-        <button class="pill" data-filter="both" aria-pressed="false">D + E <span class="n">9</span></button>
-        <button class="pill" data-filter="d" aria-pressed="false">Solo D <span class="n">7</span></button>
-        <button class="pill" data-filter="e" aria-pressed="false">Solo E <span class="n">1</span></button>
+        <button class="pill" data-filter="all" aria-pressed="true">Tutti <span class="n" data-count="all">17</span></button>
+        <button class="pill" data-filter="both" aria-pressed="false">D + E <span class="n" data-count="both">9</span></button>
+        <button class="pill" data-filter="d" aria-pressed="false">Solo D <span class="n" data-count="d">7</span></button>
+        <button class="pill" data-filter="e" aria-pressed="false">Solo E <span class="n" data-count="e">1</span></button>
       </div>
       <div class="seg" role="group" aria-label="Ordina">
         <button data-sort="date" aria-pressed="true">📅 Per data</button>
@@ -214,7 +214,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
   </div>
 
   <div class="grid" id="grid">
-<article class="card" data-type="d" data-km="131" data-order="1">
+<article class="card" data-type="d" data-km="131" data-order="1" data-end="2027-01-17" data-t="1 h 40">
   <header class="ch">
     <div class="date"><span class="m">GEN</span><span class="d">16–17</span><span class="w">sab–dom</span></div>
     
@@ -232,7 +232,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata</span>
   </div>
 </article>
-<article class="card" data-type="d" data-km="198" data-order="2">
+<article class="card" data-type="d" data-km="198" data-order="2" data-end="2027-01-17" data-t="2 h 20">
   <header class="ch">
     <div class="date"><span class="m">GEN</span><span class="d">16–17</span><span class="w">sab–dom</span></div>
     
@@ -250,10 +250,10 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub ok">✓ Pagina 2027 già pubblicata su FIBa</span>
   </div>
 </article>
-<article class="card both" data-type="both" data-km="143" data-order="3">
+<article class="card both" data-type="both" data-km="143" data-order="3" data-end="2027-01-31" data-t="1 h 40">
   <header class="ch">
     <div class="date"><span class="m">GEN</span><span class="d">30–31</span><span class="w">sab–dom</span></div>
-    <span class="badge top">★ Più vicino</span>
+    <span class="badge">D + E</span>
   </header>
   <div class="cb">
     <h3>1° Torneo Li-Ning Città di Nova</h3>
@@ -268,7 +268,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub ok">✓ Pagina 2027 già pubblicata su FIBa</span>
   </div>
 </article>
-<article class="card both" data-type="both" data-km="168" data-order="4">
+<article class="card both" data-type="both" data-km="168" data-order="4" data-end="2027-02-14" data-t="1 h 55">
   <header class="ch">
     <div class="date"><span class="m">FEB</span><span class="d">13–14</span><span class="w">sab–dom</span></div>
     <span class="badge">D + E</span>
@@ -286,7 +286,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/34FCA530-55BD-4B11-8057-12A7469AB7B9" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
   </div>
 </article>
-<article class="card" data-type="d" data-km="145" data-order="5">
+<article class="card" data-type="d" data-km="145" data-order="5" data-end="2027-02-28" data-t="1 h 45">
   <header class="ch">
     <div class="date"><span class="m">FEB</span><span class="d">27–28</span><span class="w">sab–dom</span></div>
     
@@ -304,7 +304,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/857C161A-E90F-49B5-83B7-EB471C40251C" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
   </div>
 </article>
-<article class="card" data-type="d" data-km="198" data-order="6">
+<article class="card" data-type="d" data-km="198" data-order="6" data-end="2027-02-28" data-t="2 h 20">
   <header class="ch">
     <div class="date"><span class="m">FEB</span><span class="d">27–28</span><span class="w">sab–dom</span></div>
     
@@ -322,7 +322,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub ok">✓ Pagina 2027 già pubblicata su FIBa</span>
   </div>
 </article>
-<article class="card both" data-type="both" data-km="221" data-order="7">
+<article class="card both" data-type="both" data-km="221" data-order="7" data-end="2027-04-18" data-t="2 h 30">
   <header class="ch">
     <div class="date"><span class="m">APR</span><span class="d">17–18</span><span class="w">sab–dom</span></div>
     <span class="badge">D + E</span>
@@ -340,7 +340,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata</span>
   </div>
 </article>
-<article class="card both" data-type="both" data-km="168" data-order="8">
+<article class="card both" data-type="both" data-km="168" data-order="8" data-end="2027-05-09" data-t="1 h 55">
   <header class="ch">
     <div class="date"><span class="m">MAG</span><span class="d">8–9</span><span class="w">sab–dom</span></div>
     <span class="badge">D + E</span>
@@ -358,7 +358,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/28DBEA79-2C46-46F7-92F5-E1E6320055EF" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
   </div>
 </article>
-<article class="card" data-type="d" data-km="162" data-order="9">
+<article class="card" data-type="d" data-km="162" data-order="9" data-end="2027-05-23" data-t="1 h 45">
   <header class="ch">
     <div class="date"><span class="m">MAG</span><span class="d">22–23</span><span class="w">sab–dom</span></div>
     
@@ -376,7 +376,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/71ED25BB-0B69-4B7D-B83E-3B2B91196173" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
   </div>
 </article>
-<article class="card both" data-type="both" data-km="178" data-order="10">
+<article class="card both" data-type="both" data-km="178" data-order="10" data-end="2027-06-13" data-t="2 h 10">
   <header class="ch">
     <div class="date"><span class="m">GIU</span><span class="d">12–13</span><span class="w">sab–dom</span></div>
     <span class="badge ">Solo D + E</span>
@@ -394,7 +394,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/488DCF79-BD0E-4BAB-95EF-45BDD9FACE9E" target="_blank" rel="noopener noreferrer">vedi edizione 2025 ↗</a></span>
   </div>
 </article>
-<article class="card both" data-type="both" data-km="196" data-order="11">
+<article class="card both" data-type="both" data-km="196" data-order="11" data-end="2027-06-27" data-t="2 h 20">
   <header class="ch">
     <div class="date"><span class="m">GIU</span><span class="d">26–27</span><span class="w">sab–dom</span></div>
     <span class="badge">D + E</span>
@@ -412,7 +412,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/26E07771-79BF-4A50-AE46-200B8F001CCE" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
   </div>
 </article>
-<article class="card" data-type="d" data-km="131" data-order="12">
+<article class="card" data-type="d" data-km="131" data-order="12" data-end="2027-09-19" data-t="1 h 40">
   <header class="ch">
     <div class="date"><span class="m">SET</span><span class="d">18–19</span><span class="w">sab–dom</span></div>
     
@@ -430,7 +430,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/D7FD8568-B331-49BF-807A-85319FD894EA" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
   </div>
 </article>
-<article class="card both" data-type="both" data-km="232" data-order="13">
+<article class="card both" data-type="both" data-km="232" data-order="13" data-end="2027-10-03" data-t="2 h 55">
   <header class="ch">
     <div class="date"><span class="m">OTT</span><span class="d">2–3</span><span class="w">sab–dom</span></div>
     <span class="badge">D + E</span>
@@ -448,7 +448,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/07C5F6FE-6095-4FC9-853D-0E8BB6389604" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
   </div>
 </article>
-<article class="card" data-type="d" data-km="198" data-order="14">
+<article class="card" data-type="d" data-km="198" data-order="14" data-end="2027-10-17" data-t="2 h 20">
   <header class="ch">
     <div class="date"><span class="m">OTT</span><span class="d">16–17</span><span class="w">sab–dom</span></div>
     
@@ -466,7 +466,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/D2785C8A-DD65-4264-A135-A894A11A17DF" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
   </div>
 </article>
-<article class="card" data-type="e" data-km="196" data-order="15">
+<article class="card" data-type="e" data-km="196" data-order="15" data-end="2027-10-31" data-t="2 h 20">
   <header class="ch">
     <div class="date"><span class="m">OTT</span><span class="d">30–31</span><span class="w">sab–dom</span></div>
     
@@ -484,7 +484,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/12ABFED1-389E-4E24-BA71-1ABD8E5653E5" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
   </div>
 </article>
-<article class="card both" data-type="both" data-km="168" data-order="16">
+<article class="card both" data-type="both" data-km="168" data-order="16" data-end="2027-11-14" data-t="1 h 55">
   <header class="ch">
     <div class="date"><span class="m">NOV</span><span class="d">13–14</span><span class="w">sab–dom</span></div>
     <span class="badge">D + E</span>
@@ -502,7 +502,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/90F8E7BA-6B03-4161-B8E6-E2AB31CE5C46" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
   </div>
 </article>
-<article class="card both" data-type="both" data-km="221" data-order="17">
+<article class="card both" data-type="both" data-km="221" data-order="17" data-end="2027-11-28" data-t="2 h 30">
   <header class="ch">
     <div class="date"><span class="m">NOV</span><span class="d">27–28</span><span class="w">sab–dom</span></div>
     <span class="badge">D + E</span>
@@ -533,6 +533,29 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
   var grid=document.getElementById('grid'), empty=document.getElementById('empty');
   var cards=[].slice.call(grid.querySelectorAll('.card'));
   var filter='all', sort='date';
+
+  /* --- Tornei passati: una scheda sparisce 2 giorni dopo la fine del torneo --- */
+  function day(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  var today=new Date(); today.setHours(0,0,0,0);
+  var q=/[?&]oggi=(\d{4}-\d{2}-\d{2})/.exec(location.search); if(q) today=day(q[1]);
+  cards=cards.filter(function(c){
+    var hideFrom=day(c.dataset.end); hideFrom.setDate(hideFrom.getDate()+2);
+    if(today>=hideFrom){c.parentNode.removeChild(c);return false;}
+    return true;
+  });
+  var counts={all:cards.length,both:0,d:0,e:0};
+  cards.forEach(function(c){counts[c.dataset.type]++;});
+  document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=counts[el.getAttribute('data-count')];});
+  var both=cards.filter(function(c){return c.dataset.type==='both';})
+    .sort(function(a,b){return (+a.dataset.km-+b.dataset.km)||(+a.dataset.order-+b.dataset.order);});
+  var nearestEl=document.getElementById('nearest');
+  if(both.length){
+    nearestEl.textContent=both[0].dataset.t.replace(/\s/g,'');
+    var badge=both[0].querySelector('.badge');
+    if(badge){badge.textContent='★ Più vicino';badge.classList.add('top');}
+  } else { nearestEl.textContent='—'; }
+  if(!cards.length){empty.textContent='Tutti i tornei 2027 sono già passati.';}
+
   function apply(){
     var shown=0;
     cards.forEach(function(c){var ok=filter==='all'||filter===c.getAttribute('data-type');c.hidden=!ok;if(ok)shown++;});
@@ -541,6 +564,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--
     }).forEach(function(c){grid.appendChild(c);});
     empty.style.display=shown?'none':'block';
   }
+  apply();
   function bind(attr,set){
     var bs=document.querySelectorAll('['+attr+']');
     bs.forEach(function(b){b.addEventListener('click',function(){

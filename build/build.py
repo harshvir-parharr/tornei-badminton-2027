@@ -14,7 +14,7 @@ T = [
       lv="A C D", extra="U17 · U15 · M35 · M55", type="d", venue="Palestra Ex Caserma Battisti", addr="Piazza Facelli, Acqui Terme (AL)",
       st="ok", km=198, t="2 h 20", w=83, page="4E567398-37D7-4277-AA2A-7DF230DE3F52", prev=None),
  dict(m="GEN", d="30–31", s="2027-01-30", e="2027-01-31", name="1° Torneo Li-Ning Città di Nova", org="Challenge a livelli · Pol. di Nova",
-      lv="C D E", extra="", type="both", badge="★ Più vicino", badge_cls="top", venue="Palestra Scuola Media Segantini", addr="Via Leonardo da Vinci, Nova Milanese (MB)",
+      lv="C D E", extra="", type="both", venue="Palestra Scuola Media Segantini", addr="Via Leonardo da Vinci, Nova Milanese (MB)",
       st="ok", km=143, t="1 h 40", w=60, page="FD9D1CB2-DABE-493B-80F8-828989ECB887", prev=None),
  dict(m="FEB", d="13–14", s="2027-02-13", e="2027-02-14", name="1° Torneo Novi", org="Challenge a livelli · Boccardo Novi",
       lv="B C D E", extra="", type="both", venue="Palestra Boccardo", addr="Via Ferrando Scrivia 24, Novi Ligure (AL)",
@@ -92,7 +92,7 @@ def card(i, x):
             prev = f' · <a href="{TS}/tournament/{x["prev"][0]}" target="_blank" rel="noopener noreferrer">vedi edizione {x["prev"][1]} ↗</a>'
         fiba_note = f'<span class="pub">Pagina 2027 non ancora pubblicata{prev}</span>'
     return f'''
-<article class="card{' both' if x['type']=='both' else ''}" data-type="{x['type']}" data-km="{x['km']}" data-order="{i}">
+<article class="card{' both' if x['type']=='both' else ''}" data-type="{x['type']}" data-km="{x['km']}" data-order="{i}" data-end="{x['e']}" data-t="{x['t']}">
   <header class="ch">
     <div class="date"><span class="m">{x['m']}</span><span class="d">{x['d']}</span><span class="w">sab–dom</span></div>
     {badge}
