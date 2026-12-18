@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b2fd6">
+<meta name="color-scheme" content="only light">
+<meta name="description" content="Tornei di badminton FIBa 2027 con livelli D ed E: date, palestre, tempo in auto da Parma e link a FIBa Tournament Software.">
+<title>Tornei Badminton 2027 · Livelli D ed E · da Parma</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏸</text></svg>">
+<style>
+/* ======================= TOKENS ======================= */
+:root{
+  --bg:#f2f3fa; --surface:#fff; --surface2:#f6f7fc; --ink:#121829; --muted:#5f6880; --line:#e3e6f0;
+  --b1:#3b2fd6; --b2:#7c3aed; --b3:#06b6d4;
+  --d:#10b981; --d-bg:#d1fae5; --d-ink:#047857;
+  --e:#f97316; --e-bg:#ffedd5; --e-ink:#c2410c;
+  --ok:#15803d; --ok-bg:#dcfce7; --prev:#1d4ed8; --prev-bg:#dbeafe; --prob:#a16207; --prob-bg:#fef3c7;
+  --r:20px;
+  --sh:0 1px 2px rgba(18,24,41,.05),0 10px 28px -14px rgba(18,24,41,.22);
+  --pad:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:only light;-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+a{color:inherit}
+.ico{width:18px;height:18px;flex:0 0 18px}
+
+/* ======================= HERO ======================= */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(120% 90% at 105% -10%,rgba(6,182,212,.6),transparent 55%),
+    radial-gradient(90% 80% at -15% 120%,rgba(236,72,153,.5),transparent 55%),
+    linear-gradient(140deg,var(--b1),var(--b2));
+  padding:calc(22px + env(safe-area-inset-top)) calc(var(--pad) + env(safe-area-inset-right)) 70px calc(var(--pad) + env(safe-area-inset-left))}
+.hero::after{content:"🏸";position:absolute;right:-22px;top:4px;font-size:118px;opacity:.14;transform:rotate(-18deg);pointer-events:none}
+.hero-in{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px}
+.hero h1{font-size:clamp(28px,8.4vw,56px);line-height:1.04;font-weight:850;letter-spacing:-.025em;margin:14px 0 8px}
+.hero h1 span{display:block;background:linear-gradient(90deg,#fff 10%,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(14.5px,3.9vw,18px);opacity:.93;max-width:600px}
+
+/* ======================= STATS ======================= */
+.stats{max-width:1180px;margin:-48px auto 0;padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:2}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 8px;box-shadow:var(--sh);text-align:center;min-width:0}
+.stat b{display:block;font-size:clamp(22px,7vw,34px);font-weight:850;letter-spacing:-.03em;line-height:1.1;background:linear-gradient(90deg,var(--b1),var(--b3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;font-size:11.5px;color:var(--muted);line-height:1.25;margin-top:3px}
+
+/* ======================= LAYOUT ======================= */
+.wrap{max-width:1180px;margin:0 auto;padding:0 calc(var(--pad) + env(safe-area-inset-right)) 0 calc(var(--pad) + env(safe-area-inset-left))}
+.st-title{margin:26px 0 10px}
+.st-title h2{font-size:clamp(20px,5.6vw,26px);font-weight:820;letter-spacing:-.015em}
+.st-title p{color:var(--muted);font-size:14px;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.legend .st{margin:0}
+
+/* ======================= TOOLBAR ======================= */
+.toolbar{position:sticky;top:0;z-index:30;margin:0 calc(-1 * var(--pad));padding:10px var(--pad);
+  background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}
+.toolbar.stuck{box-shadow:0 8px 18px -14px rgba(18,24,41,.45);border-bottom:1px solid var(--line)}
+.tb{display:flex;flex-direction:column;gap:8px}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pill{min-width:0;min-height:42px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;font-weight:750;padding:0 4px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background .18s,color .18s,box-shadow .18s}
+.pill .n{font-size:11.5px;font-weight:800;min-width:19px;height:19px;padding:0 5px;border-radius:999px;display:inline-grid;place-items:center;background:var(--surface2);color:var(--muted)}
+.pill[aria-pressed="true"]{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(59,47,214,.7)}
+.pill[aria-pressed="true"] .n{background:rgba(255,255,255,.22);color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{min-height:36px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:750;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+
+/* ======================= CARDS ======================= */
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;animation:in .35s ease both}
+.card[hidden]{display:none}
+.card.both{border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--d),var(--e)) border-box}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:linear-gradient(120deg,var(--b1),var(--b2));color:#fff}
+.card.both .ch{background:linear-gradient(120deg,#059669,#10b981 40%,#f97316)}
+.date{display:flex;align-items:baseline;gap:8px;min-width:0}
+.date .m{font-size:12px;font-weight:850;letter-spacing:.12em;opacity:.92}
+.date .d{font-size:20px;font-weight:850;letter-spacing:-.02em;line-height:1}
+.date .w{font-size:12px;opacity:.85}
+.badge{flex:0 0 auto;font-size:11.5px;font-weight:850;letter-spacing:.03em;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);white-space:nowrap}
+.badge.top{background:#fff;color:#c2410c;border-color:#fff}
+
+.cb{padding:14px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-size:18px;font-weight:800;line-height:1.22;letter-spacing:-.01em}
+.org{font-size:13px;color:var(--muted);margin-top:-6px}
+
+.lv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.c{min-width:32px;height:32px;padding:0 8px;display:inline-grid;place-items:center;border-radius:10px;font-size:14px;font-weight:850;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.c.D{background:var(--d-bg);color:var(--d-ink);border:2px solid var(--d)}
+.c.E{background:var(--e-bg);color:var(--e-ink);border:2px solid var(--e)}
+.extra{font-size:12.5px;color:var(--muted);font-weight:600}
+.flag{font-size:12px;font-weight:750;color:var(--e-ink);background:var(--e-bg);padding:4px 9px;border-radius:999px}
+.flag.g{color:var(--d-ink);background:var(--d-bg)}
+
+.venue{display:flex;gap:9px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:11px 12px}
+.venue .ico{color:var(--b2);margin-top:2px}
+.venue b{display:block;font-size:15px;font-weight:750;line-height:1.3}
+.addr{display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
+.st{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}
+.st.ok{background:var(--ok-bg);color:var(--ok)}
+.st.prev{background:var(--prev-bg);color:var(--prev)}
+.st.prob{background:var(--prob-bg);color:var(--prob)}
+.warn{display:block;font-size:12.5px;color:var(--prob);margin-top:7px;line-height:1.35}
+
+.trip{display:flex;align-items:center;gap:10px}
+.trip .ico{color:var(--b1);width:22px;height:22px;flex-basis:22px}
+.nums b{display:block;font-size:22px;font-weight:850;letter-spacing:-.025em;line-height:1}
+.nums span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:30px}
+.bar i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--b3),var(--b1))}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:14.5px;font-weight:800;border-radius:14px;padding:0 12px;transition:transform .12s ease,filter .15s ease;text-align:center;line-height:1.15}
+.btn svg{width:18px;height:18px;flex:0 0 18px}
+.btn.primary{color:#fff;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 10px 20px -12px rgba(59,47,214,.95)}
+.btn.fiba{color:var(--ink);background:var(--surface);border:1.5px solid var(--line)}
+.btn:active{transform:scale(.97)}
+.pub{display:block;font-size:12.5px;color:var(--muted);text-align:center}
+.pub.ok{color:var(--ok);font-weight:700}
+.pub a{color:var(--b2);font-weight:750;text-decoration:none;white-space:nowrap}
+
+.empty{display:none;text-align:center;color:var(--muted);padding:28px}
+
+/* ======================= INFO ======================= */
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px var(--pad) calc(30px + env(safe-area-inset-bottom))}
+
+.top-btn{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 12px 24px -10px rgba(59,47,214,.9);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .2s ease}
+.top-btn.show{opacity:1;transform:none;pointer-events:auto}
+
+/* ======================= SMALL PHONES ======================= */
+@media (max-width:360px){
+  :root{--pad:12px}
+  .cb h3{font-size:16.5px}
+  .btn{font-size:13.5px;gap:6px;padding:0 8px}
+  .nums b{font-size:20px}
+  .stat span{font-size:10.5px}
+  .pill{font-size:12.5px;gap:3px}
+  .pill .n{min-width:17px;height:17px;font-size:10.5px;padding:0 4px}
+}
+
+/* ======================= TABLET / DESKTOP ======================= */
+@media (min-width:640px){
+  :root{--pad:24px}
+  .hero{padding-top:calc(36px + env(safe-area-inset-top));padding-bottom:92px}
+  .hero::after{font-size:170px;right:-10px}
+  .stats{margin-top:-60px;gap:14px}
+  .stat{padding:16px 18px;text-align:left}
+  .stat span{font-size:13px}
+  .st-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:36px}
+  .tb{flex-direction:row;align-items:center;justify-content:space-between}
+  .pills{display:flex;gap:8px}
+  .pill{padding:0 16px;font-size:14px;gap:7px}
+  .seg{flex:0 0 260px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+}
+@media (min-width:1000px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (hover:hover){
+  .card{transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(18,24,41,.06),0 22px 40px -18px rgba(59,47,214,.4)}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.fiba:hover{border-color:var(--b2)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="kicker">🏸 Calendario FIBa 2027</span>
+    <h1>Tornei badminton <span>livelli D ed E</span></h1>
+    <p>Date, palestre e tempo in auto da Parma, con il link a ogni torneo su FIBa.</p>
+  </div>
+</header>
+
+<section class="stats" aria-label="Riepilogo">
+  <div class="stat"><b>9</b><span>tornei con D + E</span></div>
+  <div class="stat"><b>17</b><span>tornei con D o E</span></div>
+  <div class="stat"><b>1h40</b><span>il più vicino con D + E</span></div>
+</section>
+
+<main class="wrap">
+
+  <div class="st-title">
+    <h2>I tornei</h2>
+    <p>Distanze da Parma</p>
+  </div>
+
+  <div class="legend" aria-label="Legenda sedi">
+    <span class="st ok">Sede 2027 confermata</span>
+    <span class="st prev">Sede delle ultime edizioni</span>
+    <span class="st prob">Sede probabile (torneo nuovo)</span>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <div class="tb">
+      <div class="pills" role="group" aria-label="Filtra per livello">
+        <button class="pill" data-filter="all" aria-pressed="true">Tutti <span class="n">17</span></button>
+        <button class="pill" data-filter="both" aria-pressed="false">D + E <span class="n">9</span></button>
+        <button class="pill" data-filter="d" aria-pressed="false">Solo D <span class="n">7</span></button>
+        <button class="pill" data-filter="e" aria-pressed="false">Solo E <span class="n">1</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Ordina">
+        <button data-sort="date" aria-pressed="true">📅 Per data</button>
+        <button data-sort="km" aria-pressed="false">🚗 Più vicini</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+<article class="card" data-type="d" data-km="131" data-order="1">
+  <header class="ch">
+    <div class="date"><span class="m">GEN</span><span class="d">16–17</span><span class="w">sab–dom</span></div>
+    
+  </header>
+  <div class="cb">
+    <h3>1° Torneo Leonardo da Vinci</h3>
+    <p class="org">Challenge a livelli / Master · BC Milano</p>
+    <div class="lv"><span class="c ">B</span><span class="c ">C</span><span class="c D">D</span><span class="extra">+ M35 · M55</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>PalaBadminton (BC Milano)</b><span class="addr">Via Giovanni Cimabue 26, Milano</span><span class="st prob">Sede probabile</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>131 km</b><span>≈ 1 h 40 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:55%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Giovanni+Cimabue+26%2C+Milano" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-01-16&amp;EndDate=2027-01-17" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata</span>
+  </div>
+</article>
+<article class="card" data-type="d" data-km="198" data-order="2">
+  <header class="ch">
+    <div class="date"><span class="m">GEN</span><span class="d">16–17</span><span class="w">sab–dom</span></div>
+    
+  </header>
+  <div class="cb">
+    <h3>1° Torneo Acqui Terme</h3>
+    <p class="org">Challenge a livelli / Challenge / Master · Acqui Badminton</p>
+    <div class="lv"><span class="c ">A</span><span class="c ">C</span><span class="c D">D</span><span class="extra">+ U17 · U15 · M35 · M55</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palestra Ex Caserma Battisti</b><span class="addr">Piazza Facelli, Acqui Terme (AL)</span><span class="st ok">Sede 2027 confermata</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>198 km</b><span>≈ 2 h 20 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:83%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Piazza+Facelli%2C+Acqui+Terme%2C+AL" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/tournament/4E567398-37D7-4277-AA2A-7DF230DE3F52" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Torneo su FIBa</span></a>
+    </div>
+    <span class="pub ok">✓ Pagina 2027 già pubblicata su FIBa</span>
+  </div>
+</article>
+<article class="card both" data-type="both" data-km="143" data-order="3">
+  <header class="ch">
+    <div class="date"><span class="m">GEN</span><span class="d">30–31</span><span class="w">sab–dom</span></div>
+    <span class="badge top">★ Più vicino</span>
+  </header>
+  <div class="cb">
+    <h3>1° Torneo Li-Ning Città di Nova</h3>
+    <p class="org">Challenge a livelli · Pol. di Nova</p>
+    <div class="lv"><span class="c ">C</span><span class="c D">D</span><span class="c E">E</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palestra Scuola Media Segantini</b><span class="addr">Via Leonardo da Vinci, Nova Milanese (MB)</span><span class="st ok">Sede 2027 confermata</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>143 km</b><span>≈ 1 h 40 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:60%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Leonardo+da+Vinci%2C+Nova+Milanese%2C+MB" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/tournament/FD9D1CB2-DABE-493B-80F8-828989ECB887" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Torneo su FIBa</span></a>
+    </div>
+    <span class="pub ok">✓ Pagina 2027 già pubblicata su FIBa</span>
+  </div>
+</article>
+<article class="card both" data-type="both" data-km="168" data-order="4">
+  <header class="ch">
+    <div class="date"><span class="m">FEB</span><span class="d">13–14</span><span class="w">sab–dom</span></div>
+    <span class="badge">D + E</span>
+  </header>
+  <div class="cb">
+    <h3>1° Torneo Novi</h3>
+    <p class="org">Challenge a livelli · Boccardo Novi</p>
+    <div class="lv"><span class="c ">B</span><span class="c ">C</span><span class="c D">D</span><span class="c E">E</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palestra Boccardo</b><span class="addr">Via Ferrando Scrivia 24, Novi Ligure (AL)</span><span class="st prev">Sede 2026</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>168 km</b><span>≈ 1 h 55 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:70%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Ferrando+Scrivia+24%2C+Novi+Ligure%2C+AL" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-02-13&amp;EndDate=2027-02-14" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/34FCA530-55BD-4B11-8057-12A7469AB7B9" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
+  </div>
+</article>
+<article class="card" data-type="d" data-km="145" data-order="5">
+  <header class="ch">
+    <div class="date"><span class="m">FEB</span><span class="d">27–28</span><span class="w">sab–dom</span></div>
+    
+  </header>
+  <div class="cb">
+    <h3>3° Memorial Sandro Torresi</h3>
+    <p class="org">Challenge a livelli / Challenge · Brescia Sport Più</p>
+    <div class="lv"><span class="c ">A</span><span class="c ">B</span><span class="c ">C</span><span class="c D">D</span><span class="extra">+ U13</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palazzetto dello Sport</b><span class="addr">Via Piave 17, Pontoglio (BS)</span><span class="st prev">Sede 2026</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>145 km</b><span>≈ 1 h 45 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:60%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Piave+17%2C+Pontoglio%2C+BS" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-02-27&amp;EndDate=2027-02-28" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/857C161A-E90F-49B5-83B7-EB471C40251C" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
+  </div>
+</article>
+<article class="card" data-type="d" data-km="198" data-order="6">
+  <header class="ch">
+    <div class="date"><span class="m">FEB</span><span class="d">27–28</span><span class="w">sab–dom</span></div>
+    
+  </header>
+  <div class="cb">
+    <h3>2° Torneo Acqui Terme</h3>
+    <p class="org">Challenge a livelli / Challenge / Master · Acqui Badminton</p>
+    <div class="lv"><span class="c ">A</span><span class="c ">C</span><span class="c D">D</span><span class="extra">+ U17 · U15 · M35 · M55</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palestra Ex Caserma Battisti</b><span class="addr">Piazza Facelli, Acqui Terme (AL)</span><span class="st ok">Sede 2027 confermata</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>198 km</b><span>≈ 2 h 20 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:83%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Piazza+Facelli%2C+Acqui+Terme%2C+AL" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/tournament/0B1B0BA0-DC37-4546-9082-C97801AA23D9" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Torneo su FIBa</span></a>
+    </div>
+    <span class="pub ok">✓ Pagina 2027 già pubblicata su FIBa</span>
+  </div>
+</article>
+<article class="card both" data-type="both" data-km="221" data-order="7">
+  <header class="ch">
+    <div class="date"><span class="m">APR</span><span class="d">17–18</span><span class="w">sab–dom</span></div>
+    <span class="badge">D + E</span>
+  </header>
+  <div class="cb">
+    <h3>1° Torneo Alba</h3>
+    <p class="org">Challenge a livelli / Master · Alba Shuttle</p>
+    <div class="lv"><span class="c ">A</span><span class="c ">C</span><span class="c D">D</span><span class="c E">E</span><span class="extra">+ M35 · M55</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>PalaShuttle Montessori</b><span class="addr">Corso Europa 74, Alba (CN)</span><span class="st prob">Sede probabile</span><span class="warn">⚠ Il Grand Prix di Alba si gioca a Canale (CN): controlla il bando</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>221 km</b><span>≈ 2 h 30 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:92%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Corso+Europa+74%2C+Alba%2C+CN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-04-17&amp;EndDate=2027-04-18" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata</span>
+  </div>
+</article>
+<article class="card both" data-type="both" data-km="168" data-order="8">
+  <header class="ch">
+    <div class="date"><span class="m">MAG</span><span class="d">8–9</span><span class="w">sab–dom</span></div>
+    <span class="badge">D + E</span>
+  </header>
+  <div class="cb">
+    <h3>2° Torneo Novi</h3>
+    <p class="org">Challenge a livelli · Boccardo Novi</p>
+    <div class="lv"><span class="c ">B</span><span class="c ">C</span><span class="c D">D</span><span class="c E">E</span><span class="flag ">E da verificare sul bando</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palestra Boccardo</b><span class="addr">Via Ferrando Scrivia 24, Novi Ligure (AL)</span><span class="st prev">Sede 2026</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>168 km</b><span>≈ 1 h 55 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:70%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Ferrando+Scrivia+24%2C+Novi+Ligure%2C+AL" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-05-08&amp;EndDate=2027-05-09" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/28DBEA79-2C46-46F7-92F5-E1E6320055EF" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
+  </div>
+</article>
+<article class="card" data-type="d" data-km="162" data-order="9">
+  <header class="ch">
+    <div class="date"><span class="m">MAG</span><span class="d">22–23</span><span class="w">sab–dom</span></div>
+    
+  </header>
+  <div class="cb">
+    <h3>5° Torneo Città dei Mille</h3>
+    <p class="org">Challenge a livelli / Master · CUS Bergamo</p>
+    <div class="lv"><span class="c ">B</span><span class="c ">C</span><span class="c D">D</span><span class="extra">+ M35 · M55</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Impianto CUS Bergamo</b><span class="addr">Via Verdi 56, Dalmine (BG)</span><span class="st prev">Sede 2026</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>162 km</b><span>≈ 1 h 45 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:68%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Verdi+56%2C+Dalmine%2C+BG" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-05-22&amp;EndDate=2027-05-23" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/71ED25BB-0B69-4B7D-B83E-3B2B91196173" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
+  </div>
+</article>
+<article class="card both" data-type="both" data-km="178" data-order="10">
+  <header class="ch">
+    <div class="date"><span class="m">GIU</span><span class="d">12–13</span><span class="w">sab–dom</span></div>
+    <span class="badge ">Solo D + E</span>
+  </header>
+  <div class="cb">
+    <h3>2° Torneo Città di Lecco</h3>
+    <p class="org">Challenge a livelli / Master · BCC Lecco</p>
+    <div class="lv"><span class="c D">D</span><span class="c E">E</span><span class="extra">+ M35 · M55</span><span class="flag g">Solo per D ed E</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palestra Manzoni</b><span class="addr">Via Dante Alighieri 54, Lecco</span><span class="st prev">Sede 2025/26</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>178 km</b><span>≈ 2 h 10 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:74%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Dante+Alighieri+54%2C+Lecco" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-06-12&amp;EndDate=2027-06-13" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/488DCF79-BD0E-4BAB-95EF-45BDD9FACE9E" target="_blank" rel="noopener noreferrer">vedi edizione 2025 ↗</a></span>
+  </div>
+</article>
+<article class="card both" data-type="both" data-km="196" data-order="11">
+  <header class="ch">
+    <div class="date"><span class="m">GIU</span><span class="d">26–27</span><span class="w">sab–dom</span></div>
+    <span class="badge">D + E</span>
+  </header>
+  <div class="cb">
+    <h3>1° Torneo Casella</h3>
+    <p class="org">Challenge a livelli / Challenge · Genova BC</p>
+    <div class="lv"><span class="c ">A</span><span class="c ">C</span><span class="c D">D</span><span class="c E">E</span><span class="extra">+ U15</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palazzetto dello Sport</b><span class="addr">Via Aldo Moro 2, Casella (GE)</span><span class="st prev">Sede 2026</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>196 km</b><span>≈ 2 h 20 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:82%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Aldo+Moro+2%2C+Casella%2C+GE" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-06-26&amp;EndDate=2027-06-27" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/26E07771-79BF-4A50-AE46-200B8F001CCE" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
+  </div>
+</article>
+<article class="card" data-type="d" data-km="131" data-order="12">
+  <header class="ch">
+    <div class="date"><span class="m">SET</span><span class="d">18–19</span><span class="w">sab–dom</span></div>
+    
+  </header>
+  <div class="cb">
+    <h3>3° Torneo La Montagnetta</h3>
+    <p class="org">Challenge a livelli / Challenge / Master · BC Milano</p>
+    <div class="lv"><span class="c ">B</span><span class="c ">C</span><span class="c D">D</span><span class="extra">+ U13 · M35 · M55</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>PalaBadminton</b><span class="addr">Via Giovanni Cimabue 26, Milano</span><span class="st prev">Sede 2026</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>131 km</b><span>≈ 1 h 40 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:55%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Giovanni+Cimabue+26%2C+Milano" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-09-18&amp;EndDate=2027-09-19" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/D7FD8568-B331-49BF-807A-85319FD894EA" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
+  </div>
+</article>
+<article class="card both" data-type="both" data-km="232" data-order="13">
+  <header class="ch">
+    <div class="date"><span class="m">OTT</span><span class="d">2–3</span><span class="w">sab–dom</span></div>
+    <span class="badge">D + E</span>
+  </header>
+  <div class="cb">
+    <h3>2° Torneo Cortemilia</h3>
+    <p class="org">Challenge a livelli / Challenge / Master · Acqui Badminton</p>
+    <div class="lv"><span class="c ">A</span><span class="c ">C</span><span class="c D">D</span><span class="c E">E</span><span class="extra">+ U15 · M35 · M55</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palestra Comunale</b><span class="addr">Corso Einaudi 14, Cortemilia (CN)</span><span class="st prev">Sede 2026</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>232 km</b><span>≈ 2 h 55 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:97%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Corso+Einaudi+14%2C+Cortemilia%2C+CN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-10-02&amp;EndDate=2027-10-03" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/07C5F6FE-6095-4FC9-853D-0E8BB6389604" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
+  </div>
+</article>
+<article class="card" data-type="d" data-km="198" data-order="14">
+  <header class="ch">
+    <div class="date"><span class="m">OTT</span><span class="d">16–17</span><span class="w">sab–dom</span></div>
+    
+  </header>
+  <div class="cb">
+    <h3>3° Torneo Acqui Terme</h3>
+    <p class="org">Challenge a livelli / Challenge / Master · Acqui Badminton</p>
+    <div class="lv"><span class="c ">A</span><span class="c ">C</span><span class="c D">D</span><span class="extra">+ U15 · M35 · M55</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palestra Ex Caserma Battisti</b><span class="addr">Piazza Facelli, Acqui Terme (AL)</span><span class="st prev">Sede 2026</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>198 km</b><span>≈ 2 h 20 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:83%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Piazza+Facelli%2C+Acqui+Terme%2C+AL" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-10-16&amp;EndDate=2027-10-17" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/D2785C8A-DD65-4264-A135-A894A11A17DF" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
+  </div>
+</article>
+<article class="card" data-type="e" data-km="196" data-order="15">
+  <header class="ch">
+    <div class="date"><span class="m">OTT</span><span class="d">30–31</span><span class="w">sab–dom</span></div>
+    
+  </header>
+  <div class="cb">
+    <h3>2° Torneo Casella</h3>
+    <p class="org">Challenge a livelli · Genova BC</p>
+    <div class="lv"><span class="c ">A</span><span class="c ">C</span><span class="c E">E</span><span class="flag ">niente D</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palazzetto dello Sport</b><span class="addr">Via Aldo Moro 2, Casella (GE)</span><span class="st prev">Sede 2026</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>196 km</b><span>≈ 2 h 20 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:82%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Aldo+Moro+2%2C+Casella%2C+GE" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-10-30&amp;EndDate=2027-10-31" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/12ABFED1-389E-4E24-BA71-1ABD8E5653E5" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
+  </div>
+</article>
+<article class="card both" data-type="both" data-km="168" data-order="16">
+  <header class="ch">
+    <div class="date"><span class="m">NOV</span><span class="d">13–14</span><span class="w">sab–dom</span></div>
+    <span class="badge">D + E</span>
+  </header>
+  <div class="cb">
+    <h3>3° Torneo Novi</h3>
+    <p class="org">Challenge a livelli · Boccardo Novi</p>
+    <div class="lv"><span class="c ">B</span><span class="c ">C</span><span class="c D">D</span><span class="c E">E</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Palestra Boccardo</b><span class="addr">Via Ferrando Scrivia 24, Novi Ligure (AL)</span><span class="st prev">Sede 2026</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>168 km</b><span>≈ 1 h 55 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:70%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Via+Ferrando+Scrivia+24%2C+Novi+Ligure%2C+AL" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-11-13&amp;EndDate=2027-11-14" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata · <a href="https://fiba.tournamentsoftware.com/tournament/90F8E7BA-6B03-4161-B8E6-E2AB31CE5C46" target="_blank" rel="noopener noreferrer">vedi edizione 2026 ↗</a></span>
+  </div>
+</article>
+<article class="card both" data-type="both" data-km="221" data-order="17">
+  <header class="ch">
+    <div class="date"><span class="m">NOV</span><span class="d">27–28</span><span class="w">sab–dom</span></div>
+    <span class="badge">D + E</span>
+  </header>
+  <div class="cb">
+    <h3>Torneo Alba (novembre)</h3>
+    <p class="org">Challenge a livelli / Master · Alba Shuttle</p>
+    <div class="lv"><span class="c ">A</span><span class="c ">C</span><span class="c D">D</span><span class="c E">E</span><span class="extra">+ M35 · M55</span></div>
+    <div class="venue"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>PalaShuttle Montessori</b><span class="addr">Corso Europa 74, Alba (CN)</span><span class="st prob">Sede probabile</span></div></div>
+    <div class="trip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><div class="nums"><b>221 km</b><span>≈ 2 h 30 da Parma</span></div><div class="bar" aria-hidden="true"><i style="--w:92%"></i></div></div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Parma&amp;destination=Corso+Europa+74%2C+Alba%2C+CN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Percorso</span></a>
+      <a class="btn fiba" href="https://fiba.tournamentsoftware.com/find?DateFilterType=0&amp;StartDate=2027-11-27&amp;EndDate=2027-11-28" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Cerca su FIBa</span></a>
+    </div>
+    <span class="pub">Pagina 2027 non ancora pubblicata</span>
+  </div>
+</article>
+  </div>
+  <p class="empty" id="empty">Nessun torneo per questo filtro.</p>
+
+</main>
+
+<footer>Fonti: Calendario agonistico federale FIBa 2027 · FIBa Tournament Software</footer>
+<button class="top-btn" id="topBtn" aria-label="Torna su">↑</button>
+
+<script>
+(function(){
+  var grid=document.getElementById('grid'), empty=document.getElementById('empty');
+  var cards=[].slice.call(grid.querySelectorAll('.card'));
+  var filter='all', sort='date';
+  function apply(){
+    var shown=0;
+    cards.forEach(function(c){var ok=filter==='all'||filter===c.getAttribute('data-type');c.hidden=!ok;if(ok)shown++;});
+    cards.slice().sort(function(a,b){
+      return sort==='km'?((+a.dataset.km-+b.dataset.km)||(+a.dataset.order-+b.dataset.order)):(+a.dataset.order-+b.dataset.order);
+    }).forEach(function(c){grid.appendChild(c);});
+    empty.style.display=shown?'none':'block';
+  }
+  function bind(attr,set){
+    var bs=document.querySelectorAll('['+attr+']');
+    bs.forEach(function(b){b.addEventListener('click',function(){
+      set(b.getAttribute(attr));
+      bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      apply();
+      var tb=document.getElementById('toolbar');
+      if(tb.getBoundingClientRect().top<=1){window.scrollTo({top:grid.getBoundingClientRect().top+window.scrollY-tb.offsetHeight-8});}
+    });});
+  }
+  bind('data-filter',function(v){filter=v;});
+  bind('data-sort',function(v){sort=v;});
+  var tb=document.getElementById('toolbar'), top=document.getElementById('topBtn');
+  function onScroll(){
+    tb.classList.toggle('stuck',tb.getBoundingClientRect().top<=0.5);
+    top.classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  top.addEventListener('click',function(){window.scrollTo({top:0});});
+})();
+</script>
+</body>
+</html>
